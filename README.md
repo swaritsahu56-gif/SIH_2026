@@ -1,36 +1,16 @@
-# KisanMitra
+# React + Vite
 
-A full-stack SIH-ready agriculture dashboard for crop monitoring, weather insights, irrigation planning, disease checks, and farmer assistance. It runs in public demo mode with no accounts or database required.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Stack
+Currently, two official plugins are available:
 
-- Frontend: React, Vite, Tailwind CSS, React Router, Recharts
-- Backend: Node.js, Express
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Quick start
+## React Compiler
 
-1. Install Node.js 18+.
-2. Copy `server/.env.example` to `server/.env` (optional; defaults work for local use).
-3. From this folder run:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```bash
-npm install
-npm run install:all
-npm run dev
-```
+## Expanding the Oxlint configuration
 
-4. Open `http://localhost:5173`.
-
-The dashboard opens immediately. It has no sign-in screen or database setup.
-
-## API routes
-
-- `GET /api/dashboard` – public dashboard starter payload
-- `GET /api/weather` – public weather payload
-- `GET /api/market-prices` – public commodity prices
-- `GET /api/recommendations` – public farm recommendations
-- `GET /api/health` – service health check
-
-## Connecting live services later
-
-Add server-side services under `server/services/` for weather, satellite, commodity-price, and disease-model providers. Keep provider keys in `server/.env`; the frontend should call the Express API rather than third-party APIs directly. Add a database later only if you need saved farms or user accounts.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
