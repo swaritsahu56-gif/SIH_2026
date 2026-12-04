@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiPostCropAnalyze } from "../utils/apiClient";
 import "./AppPages.css";
 
 function fileToBase64(file) {
@@ -51,20 +52,12 @@ export default function CropMonitoringPage() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/crop-analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          imageBase64: imagePayload.base64,
-          mimeType: imagePayload.mimeType,
-          cropName: cropName.trim(),
-          lang: lang || "en",
-        }),
+      const data = await apiPostCropAnalyze({
+        imageBase64: imagePayload.base64,
+        mimeType: imagePayload.mimeType,
+        cropName: cropName.trim(),
+        lang: lang || "en",
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || `Error ${res.status}`);
-      }
       setResult(data);
     } catch (err) {
       setErrorMsg(err.message);

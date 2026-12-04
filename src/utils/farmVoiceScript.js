@@ -1,3 +1,5 @@
+import { apiPostTts } from "./apiClient";
+
 const FEMALE_HINTS = [
   "swara",
   "google हिन्दी",
@@ -146,16 +148,7 @@ export async function speakFarmIntro({ script, lang = "hi", onLoading, onStart, 
     let audioPayload = clientAudioCache.get(cacheKey);
     if (!audioPayload) {
       onLoading?.(true);
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: script, lang, voiceName }),
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `TTS HTTP ${res.status}`);
-      }
-      audioPayload = await res.json();
+      audioPayload = await apiPostTts({ text: script, lang, voiceName });
       clientAudioCache.set(cacheKey, audioPayload);
     }
 

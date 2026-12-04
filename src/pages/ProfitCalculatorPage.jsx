@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiGetMarket } from "../utils/apiClient";
 import "./AppPages.css";
 
 const CROP_PRESETS = {
@@ -86,8 +87,7 @@ export default function ProfitCalculatorPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/market")
-      .then((res) => (res.ok ? res.json() : null))
+    apiGetMarket(false)
       .then((data) => {
         if (active && data?.records) setMandiRates(data.records);
       })

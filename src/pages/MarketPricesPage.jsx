@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiGetMarket } from "../utils/apiClient";
 import "./AppPages.css";
 
 export default function MarketPricesPage() {
@@ -15,13 +16,10 @@ export default function MarketPricesPage() {
   const fetchRates = useCallback(async (forceRefresh = false) => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/market${forceRefresh ? "?refresh=1" : ""}`);
-      if (res.ok) {
-        const data = await res.json();
-        setSource(data.source || "curated");
-        setApiError(data.apiError || "");
-        setRecords(data.records || []);
-      }
+      const data = await apiGetMarket(forceRefresh);
+      setSource(data.source || "curated");
+      setApiError(data.apiError || "");
+      setRecords(data.records || []);
     } finally {
       setLoading(false);
     }
@@ -29,8 +27,7 @@ export default function MarketPricesPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/market")
-      .then((res) => (res.ok ? res.json() : null))
+    apiGetMarket(false)
       .then((data) => {
         if (active && data) {
           setSource(data.source || "curated");

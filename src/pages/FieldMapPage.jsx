@@ -3,6 +3,7 @@ import L from "leaflet";
 import { useAuth } from "../auth/AuthContext";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiGeocode } from "../utils/apiClient";
 import "./AppPages.css";
 
 function getPlotColor(moisture) {
@@ -125,11 +126,8 @@ export default function FieldMapPage() {
   const handleSearchCity = async (e) => {
     e.preventDefault();
     if (!cityQuery.trim()) return;
-    const res = await fetch(`/api/geocode?q=${encodeURIComponent(cityQuery.trim())}`);
-    if (res.ok) {
-      const data = await res.json();
-      setCityResults(data.results || []);
-    }
+    const data = await apiGeocode(cityQuery.trim());
+    setCityResults(data.results || []);
   };
 
   const applyCity = (item) => {

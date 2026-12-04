@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiPostChat } from "../utils/apiClient";
 import { speakFarmIntro } from "../utils/farmVoiceScript";
 import "./AppPages.css";
 
@@ -28,26 +29,18 @@ export default function ChatbotPage() {
 
     try {
       const cropsSummary = plots.map((p) => `${p.name}: ${p.crop} (${p.moisture}% moisture)`).join(", ");
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmed,
-          history: messages,
-          lang: lang || "en",
-          farmContext: {
-            location: user?.location,
-            temp: weather?.current?.temp,
-            humidity: weather?.current?.humidity,
-            rainProb: weather?.current?.rainProb,
-            cropsSummary,
-          },
-        }),
+      const data = await apiPostChat({
+        message: trimmed,
+        history: messages,
+        lang: lang || "en",
+        farmContext: {
+          location: user?.location,
+          temp: weather?.current?.temp,
+          humidity: weather?.current?.humidity,
+          rainProb: weather?.current?.rainProb,
+          cropsSummary,
+        },
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || `Error ${res.status}`);
-      }
       setMessages((prev) => [...prev, { sender: "bot", text: data.reply }]);
     } catch (err) {
       setMessages((prev) => [

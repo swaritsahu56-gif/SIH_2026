@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
+import { apiGetHealth, apiGetWeather, apiReverseGeocode } from "../utils/apiClient";
 import { FarmDataContext } from "./farmContextObj";
 
 const INITIAL_PLOTS = [
@@ -61,24 +62,14 @@ export function FarmDataProvider({ children }) {
   );
 
   const refreshHealth = useCallback(async () => {
-    try {
-      const res = await fetch("/api/health");
-      if (res.ok) {
-        setApiHealth(await res.json());
-      }
-    } catch {
-      // Ignore startup errors
-    }
+    setApiHealth(await apiGetHealth());
   }, []);
 
   const refreshWeather = useCallback(async () => {
     setWeatherLoading(true);
     setWeatherError("");
     try {
-      const res = await fetch(`/api/weather?lat=${encodeURIComponent(baseLat)}&lon=${encodeURIComponent(baseLon)}`);
-      if (!res.ok) throw new Error(`Weather HTTP ${res.status}`);
-      const data = await res.json();
-      setWeather(data);
+      setWeather(await apiGetWeather(baseLat, baseLon));
     } catch (err) {
       setWeatherError(err.message || "Unable to fetch live weather");
     } finally {
@@ -88,12 +79,9 @@ export function FarmDataProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/health")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data) setApiHealth(data);
-      })
-      .catch(() => {});
+    apiGetHealth().then((data) => {
+      if (active) setApiHealth(data);
+    });
     return () => {
       active = false;
     };
@@ -101,11 +89,7 @@ export function FarmDataProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/weather?lat=${encodeURIComponent(baseLat)}&lon=${encodeURIComponent(baseLon)}`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`Weather HTTP ${res.status}`);
-        return res.json();
-      })
+    apiGetWeather(baseLat, baseLon)
       .then((data) => {
         if (active) {
           setWeather(data);
@@ -174,11 +158,8 @@ export function FarmDataProvider({ children }) {
           const lon = Number(pos.coords.longitude.toFixed(4));
           let resolvedName = `${lat}, ${lon}`;
           try {
-            const res = await fetch(`/api/reverse-geocode?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
-            if (res.ok) {
-              const data = await res.json();
-              if (data.name) resolvedName = data.name;
-            }
+            const data = await apiReverseGeocode(lat, lon);
+            if (data.name) resolvedName = data.name;
           } catch {
             // Keep coordinate label if reverse geocode fails
           }

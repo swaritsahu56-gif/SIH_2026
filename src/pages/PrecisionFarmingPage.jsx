@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiPrecisionAdvice } from "../utils/apiClient";
 import "./AppPages.css";
 
 export default function PrecisionFarmingPage() {
@@ -13,19 +14,13 @@ export default function PrecisionFarmingPage() {
   const [advice, setAdvice] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const fetchAdvice = useCallback(async () => {
-    const res = await fetch("/api/precision-advice", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        location: user?.location,
-        weather,
-        plots,
-        lang: lang || "en",
-      }),
+  const fetchAdvice = useCallback(() => {
+    return apiPrecisionAdvice({
+      location: user?.location,
+      weather,
+      plots,
+      lang: lang || "en",
     });
-    if (!res.ok) return null;
-    return res.json();
   }, [user?.location, weather, plots, lang]);
 
   useEffect(() => {

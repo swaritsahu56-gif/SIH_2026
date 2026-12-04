@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { useFarmData } from "../context/useFarmData";
 import { useLanguage } from "../i18n/LanguageContext";
+import { apiGeocode } from "../utils/apiClient";
 import "./AppPages.css";
 
 export default function SettingsPage() {
@@ -42,11 +43,8 @@ export default function SettingsPage() {
 
   const handleSearchCity = async () => {
     if (!cityQuery.trim()) return;
-    const res = await fetch(`/api/geocode?q=${encodeURIComponent(cityQuery.trim())}`);
-    if (res.ok) {
-      const data = await res.json();
-      setCityResults(data.results || []);
-    }
+    const data = await apiGeocode(cityQuery.trim());
+    setCityResults(data.results || []);
   };
 
   const applyCity = (item) => {
