@@ -1,0 +1,114 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: var(--white);
+  border-bottom: 1px solid #e8ece9;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+}
+
+.menu-btn:hover {
+  background: var(--green-50);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+
+.header-location,
+.header-weather {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.header-loc-btn {
+  background: transparent;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.header-loc-btn:hover {
+  background: var(--green-50);
+}
+
+.header-location strong,
+.header-weather strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.header-location small,
+.header-weather small {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.notif-btn {
+  position: relative;
+  background: var(--green-50);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.notif-btn.voice-active {
+  background: var(--green-700);
+  color: var(--white);
+}
+
+.notif-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .header-location small,
+  .header-weather small {
+    display: none;
+  }
+
+  .header-right {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-weather {
+    display: none;
+  }
+}
