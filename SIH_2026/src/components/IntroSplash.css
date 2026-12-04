@@ -1,0 +1,267 @@
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 25%, #166534 0%, #0f3822 48%, #071e12 100%);
+  color: #ffffff;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.intro-splash.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.intro-glow-1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -60px;
+  background: rgba(74, 222, 128, 0.2);
+  animation: introFloat 5s ease-in-out infinite alternate;
+}
+
+.intro-glow-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -100px;
+  right: -80px;
+  background: rgba(34, 197, 94, 0.16);
+  animation: introFloat 6s ease-in-out infinite alternate-reverse;
+}
+
+.intro-skip-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.15s;
+}
+
+.intro-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.intro-center {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.intro-emblem-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  animation: introPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-orbit-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(134, 239, 172, 0.45);
+  animation: introSpin 12s linear infinite;
+}
+
+.intro-orbit-ring-2 {
+  inset: -16px;
+  border-style: solid;
+  border-color: rgba(134, 239, 172, 0.16);
+  animation: introPulseRing 2s ease-out infinite;
+}
+
+.intro-sprout-svg {
+  width: 88px;
+  height: 88px;
+}
+
+.intro-draw-ground {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: introStroke 0.45s ease forwards 0.15s;
+}
+
+.intro-draw-stem {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: introStroke 0.55s ease forwards 0.3s;
+}
+
+.intro-draw-leaf-left {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  animation: introStroke 0.6s ease forwards 0.55s;
+}
+
+.intro-draw-leaf-right {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  animation: introStroke 0.6s ease forwards 0.7s;
+}
+
+.intro-badge {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(134, 239, 172, 0.16);
+  border: 1px solid rgba(134, 239, 172, 0.35);
+  color: #bbf7d0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  animation: introRise 0.55s ease forwards 0.45s;
+}
+
+.intro-brand {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #bbf7d0 60%, #4ade80 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: introRise 0.6s ease forwards 0.65s;
+}
+
+.intro-tagline {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0;
+  animation: introRise 0.6s ease forwards 0.85s;
+}
+
+.intro-progress-track {
+  width: min(260px, 75%);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-top: 0.5rem;
+  opacity: 0;
+  animation: introRise 0.4s ease forwards 0.9s;
+}
+
+.intro-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80, #bbf7d0);
+  animation: introFill 1.5s ease-in-out forwards 0.9s;
+}
+
+.intro-team {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.58);
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: introRise 0.5s ease forwards 1.1s;
+}
+
+@keyframes introPop {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introFill {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes introSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes introPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes introFloat {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(20px, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-emblem-wrap,
+  .intro-orbit-ring,
+  .intro-orbit-ring-2,
+  .intro-badge,
+  .intro-brand,
+  .intro-tagline,
+  .intro-progress-track,
+  .intro-progress-bar,
+  .intro-team,
+  .intro-glow {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
