@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT_DIR = path.resolve(import.meta.dirname, "..");
+const SERVER_DIR = import.meta.dirname;
+const ROOT_DIR = path.resolve(SERVER_DIR, "..");
 
 function parseEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return {};
@@ -22,14 +23,13 @@ function parseEnvFile(filePath) {
   return result;
 }
 
-/**
- * Loads configuration from .env, .env.local, and process.env (in priority order).
- * Reading on demand allows edits to .env.local to take effect without restarting.
- */
 export function getServerEnv() {
-  const baseEnv = parseEnvFile(path.join(ROOT_DIR, ".env"));
-  const localEnv = parseEnvFile(path.join(ROOT_DIR, ".env.local"));
-  const merged = { ...baseEnv, ...localEnv };
+  const merged = {
+    ...parseEnvFile(path.join(ROOT_DIR, ".env")),
+    ...parseEnvFile(path.join(ROOT_DIR, ".env.local")),
+    ...parseEnvFile(path.join(SERVER_DIR, ".env")),
+    ...parseEnvFile(path.join(SERVER_DIR, ".env.local")),
+  };
 
   for (const key of [
     "GEMINI_API_KEY",
